@@ -45,7 +45,9 @@ foreach ($x in ($env:IV_EXTS -split ',')) {
   if ($ow -and ($ow.PSObject.Properties.Name -contains $p)) { $ours = $true }
   $fe = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.$x"
   $uc = $null
-  foreach ($k in 'UserChoiceLatest', 'UserChoice') {
+  # 최신 Windows 11은 사용자가 고른 기본 앱을 UserChoiceLatest\ProgId 하위 키에 저장하고,
+  # 옛 UserChoice에는 예전 값(예: 사진 앱)이 남아 있을 수 있어 새 자리를 먼저 본다 (1.0.23)
+  foreach ($k in 'UserChoiceLatest\ProgId', 'UserChoiceLatest', 'UserChoice') {
     $v = Get-ItemProperty -LiteralPath "$fe\$k" -ErrorAction SilentlyContinue
     if ($v -and $v.ProgId) { $uc = $v.ProgId; break }
   }
