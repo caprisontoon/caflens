@@ -1,5 +1,5 @@
 owner: caprisontoon
-repo: image-viewer-releases
+repo: caflens
 provider: github
 releaseType: release
 updaterCacheDirName: caflens-updater-dev

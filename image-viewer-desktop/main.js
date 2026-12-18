@@ -4,7 +4,7 @@ const path = require('path');
 const fs = require('fs/promises');
 const { pathToFileURL } = require('url');
 
-const RELEASES_URL = 'https://github.com/caprisontoon/image-viewer-releases/releases';
+const RELEASES_URL = 'https://github.com/caprisontoon/caflens/releases';
 const APP_DIR = path.join(__dirname, 'app');
 const IMAGE_EXTS = new Set(['jpg', 'jpeg', 'jfif', 'pjpeg', 'pjp', 'png', 'apng', 'gif', 'webp', 'avif', 'bmp', 'ico', 'cur', 'svg', 'tif', 'tiff', 'heic', 'heif']);
 const SAVE_EXTS = new Set(['png', 'jpg', 'webp', 'bmp', 'gif']);

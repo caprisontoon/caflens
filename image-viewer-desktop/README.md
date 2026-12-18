@@ -51,14 +51,14 @@ API는 모두 환경설정 > AI 연결에서 연결합니다.
 
 ## 새 버전 내기 (자동 업데이트 — GitHub Releases)
 
-업데이트 파일은 공개 저장소 https://github.com/caprisontoon/image-viewer-releases 의 Releases에 올립니다. 소스 코드는 올리지 않습니다.
+릴리스는 GitHub Actions가 합니다 (리모컨과 같은 방식). 자세한 순서는 저장소 맨 위 `CLAUDE.md`에 있습니다.
 
-```powershell
-# 1) package.json 의 "version" 을 올림 (예: 1.0.4)
-npm run dist
-# 2) 릴리스 만들기 (gh auth login 이 되어 있어야 함)
-gh release create v1.0.20 dist/CafLens-Setup-1.0.20.exe dist/CafLens-Setup-1.0.20.exe.blockmap dist/latest.yml --repo caprisontoon/image-viewer-releases --title "v1.0.20" --notes-file notes.md
-```
+1. `package.json`의 `version`과 `package-lock.json`의 루트 버전 2곳을 올립니다.
+2. `.github/release-notes/v<버전>.md`에 바뀐 점을 씁니다.
+3. main에 병합하면 `.github/workflows/release.yml`이 Windows에서 설치 파일을 만들어 https://github.com/caprisontoon/caflens/releases 에 올립니다.
+
+- 1.0.22부터 업데이트는 이 저장소(`caprisontoon/caflens`)의 릴리스에서 받습니다. 1.0.21 이하가 보던 `caprisontoon/image-viewer-releases`에는 1.0.22까지만 올라가 있습니다 (옮겨 오기 위한 다리).
+- 작업 브랜치(`claude/...`)에 푸시하면 `.github/workflows/build.yml`이 시험용 설치 파일을 만듭니다 (Actions 실행 화면의 Artifacts).
 
 - 설치된 앱은 시작하고 8초 뒤, 그리고 6시간마다 새 버전을 확인해 가운데 팝업으로 알립니다. "업데이트"를 누르면 바뀐 부분만 내려받고(blockmap 차등 다운로드), "지금 다시 시작"을 누르거나 앱을 닫을 때 적용합니다. 자동 확인은 환경설정에서 끌 수 있습니다.
 - 팝업의 "바뀐 점"은 GitHub 릴리스 노트에서 가져옵니다(제목·목록·글자만).
