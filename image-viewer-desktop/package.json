@@ -1,7 +1,7 @@
 {
   "name": "caflens",
   "productName": "CafLens",
-  "version": "1.0.22",
+  "version": "1.0.23",
   "description": "이미지 뷰어",
   "main": "main.js",
   "private": true,
