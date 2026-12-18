@@ -1,0 +1,31 @@
+name: build
+
+# 작업 브랜치·PR마다 Windows 설치 파일을 시험으로 만든다 (릴리스하지 않음).
+# 만든 파일은 Actions 실행 화면 아래 Artifacts의 CafLens-Setup-test에서 받을 수 있다 (14일 보관).
+on:
+  push:
+    branches: ['claude/**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: image-viewer-desktop
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: image-viewer-desktop/package-lock.json
+      - run: npm ci
+      - run: npm run release
+      - uses: actions/upload-artifact@v5
+        with:
+          name: CafLens-Setup-test
+          path: image-viewer-desktop/dist/CafLens-Setup-*.exe
+          retention-days: 14
+          if-no-files-found: error
