@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>번역 패널 상태 4종</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0B0C0E}
+</style>
+</helmet>
+<div style="width: 1632px; height: 1128px; box-sizing: border-box; padding: 56px; background: #0B0C0E; color: #ECECEE; font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em">AI 번역 패널 — 상태별</h1>
+    <p style="margin: 0; font-size: 14px; color: #A2A4AB">폭 340px 고정 · 상단 막대 아래부터 상태 막대 위까지 꽉 차게 · 엔진을 바꾸면 키 입력칸과 설명이 함께 바뀜</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 13px; font-weight: 600; color: #FFB23F">① 입력 전</span>
+      <div style="width: 340px; height: 880px; border-radius: 12px; overflow: hidden; border: 1px solid #2A2C31"><dc-import name="TranslatePanel" status="idle" h="{{ 880 }}" hint-size="340px,880px"></dc-import></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 13px; font-weight: 600; color: #FFB23F">② 진행 중</span>
+      <div style="width: 340px; height: 880px; border-radius: 12px; overflow: hidden; border: 1px solid #2A2C31"><dc-import name="TranslatePanel" status="running" h="{{ 880 }}" hint-size="340px,880px"></dc-import></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 13px; font-weight: 600; color: #FFB23F">③ 완료</span>
+      <div style="width: 340px; height: 880px; border-radius: 12px; overflow: hidden; border: 1px solid #2A2C31"><dc-import name="TranslatePanel" status="done" h="{{ 880 }}" hint-size="340px,880px"></dc-import></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 13px; font-weight: 600; color: #FFB23F">④ 오류 · Gemini 선택 시</span>
+      <div style="width: 340px; height: 880px; border-radius: 12px; overflow: hidden; border: 1px solid #2A2C31"><dc-import name="TranslatePanel" status="error" engine="gemini" h="{{ 880 }}" hint-size="340px,880px"></dc-import></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1632,"height":1128}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

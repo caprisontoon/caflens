@@ -1,0 +1,89 @@
+{
+  "name": "caflens",
+  "productName": "CafLens",
+  "version": "1.0.21",
+  "description": "이미지 뷰어",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "prepare-app": "node scripts/copy-web.js && node scripts/make-icons.js",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && node scripts/build.js",
+    "release": "npm run prepare-app && node scripts/build.js --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.19.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "0.28.2",
+    "heic2any": "^0.0.4",
+    "pako": "^2.2.0",
+    "utif": "^3.1.0"
+  },
+  "build": {
+    "appId": "com.cafeinailabs.caflens",
+    "productName": "CafLens",
+    "copyright": "© 2026 Cafein AI Labs",
+    "electronLanguages": [
+      "ko",
+      "en-US"
+    ],
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "api-relay.js",
+      "assoc-main.js",
+      "app/**/*",
+      "package.json",
+      "!node_modules/**/*.{map,ts,md,markdown}",
+      "!node_modules/**/{test,tests,__tests__,docs,example,examples}/**"
+    ],
+    "extraResources": [
+      {
+        "from": "build/file-icon.ico",
+        "to": "file-icon.ico"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "executableName": "CafLens"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerLanguages": [
+        "ko_KR"
+      ],
+      "language": "1042",
+      "artifactName": "CafLens-Setup-${version}.${ext}",
+      "shortcutName": "CafLens",
+      "uninstallDisplayName": "CafLens",
+      "include": "build/installer.nsh",
+      "deleteAppDataOnUninstall": false,
+      "menuCategory": "Cafein AI Labs"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "caprisontoon",
+        "repo": "image-viewer-releases",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "author": "Cafein AI Labs"
+}

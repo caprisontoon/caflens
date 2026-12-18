@@ -1,0 +1,20 @@
+{
+  "brand": {
+    "night": "#0E0B12",
+    "dusk": "#2A2433",
+    "paper": "#F7F5F8",
+    "ink": "#14101A",
+    "moon": "#EFE9F2",
+    "mist": "#A69CB0",
+    "slate": "#6E6678",
+    "gold": "#F59E1B",
+    "gold-deep": "#9A5A00",
+    "rec": "#FF5A4E",
+    "rec-deep": "#C2362C",
+    "lens": "#4FB3FF",
+    "lens-deep": "#0B6CB0"
+  },
+  "product": "caflens",
+  "productAccent": "#4FB3FF",
+  "productAccentDeep": "#0B6CB0"
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이미지 뷰어 — 확대 중</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0F11}
+</style>
+</helmet>
+<div style="width: 100%; height: 1080px; display: flex; flex-direction: column; background: #0E0F11; color: #ECECEE; font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; font-size: 14px; line-height: 1.45; overflow: hidden">
+  <dc-import name="TopBar" zoom="100%" hint-size="100%,44px"></dc-import>
+  <main style="flex: 1; min-height: 0; position: relative; overflow: hidden; cursor: grab">
+    <div style="position: absolute; left: 50%; top: 50%; margin-left: -1350px; margin-top: -1000px; width: 3600px">
+      <dc-import name="PosterPhoto" lang="en" hint-size="3600px,2400px"></dc-import>
+    </div>
+
+    <div style="position: absolute; left: 50%; top: 24px; transform: translateX(-50%); height: 32px; padding: 0 14px; border-radius: 16px; background: rgba(20,21,24,0.86); border: 1px solid #2A2C31; color: #ECECEE; font-size: 13px; display: flex; align-items: center; gap: 8px; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M8 10l1.5-1v6M14.5 10l1.5-1v6"/><path d="M12 10.5v.01M12 13.5v.01"/></svg>원본 크기 100% · 드래그해서 이동 · 더블 클릭하면 화면 맞춤</div>
+
+    <aside aria-label="미니맵" style="position: absolute; right: 20px; bottom: 20px; width: 232px; box-sizing: border-box; padding: 8px; border-radius: 10px; background: rgba(20,21,24,0.9); border: 1px solid #2A2C31; display: flex; flex-direction: column; gap: 8px">
+      <div style="position: relative; width: 216px; height: 144px; overflow: hidden; border-radius: 4px">
+        <dc-import name="PosterPhoto" lang="en" hint-size="216px,144px"></dc-import>
+        <div style="position: absolute; left: 23px; top: 30px; width: 115px; height: 60px; box-sizing: border-box; border: 2px solid #FFB23F; border-radius: 2px; box-shadow: 0 0 0 999px rgba(14,15,17,0.55)"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #A2A4AB; font-variant-numeric: tabular-nums"><span>보이는 영역</span><span style="color: #ECECEE; font-weight: 600">100%</span></div>
+    </aside>
+  </main>
+  <dc-import name="StatusBar" hint-size="100%,28px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

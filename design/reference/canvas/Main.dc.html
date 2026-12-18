@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이미지 뷰어 — 빈 화면</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0F11}
+a{color:#FFB23F}a:hover{color:#FFC66B}
+</style>
+</helmet>
+<div style="width: 100%; height: 1080px; display: flex; flex-direction: column; background: #0E0F11; color: #ECECEE; font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; font-size: 14px; line-height: 1.45; overflow: hidden">
+  <dc-import name="TopBar" has-image="{{ false }}" hint-size="100%,44px"></dc-import>
+  <main style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box">
+    <section style="width: 560px; max-width: 100%; box-sizing: border-box; padding: 44px 40px 32px; border: 1.5px dashed #3A3C43; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+      <svg width="72" height="72" viewBox="0 0 512 512" role="img" aria-label="App icon" style="display: block; flex: none"><rect x="24" y="24" width="464" height="464" rx="112" fill="#FFB23F"/><rect x="112" y="104" width="236" height="272" rx="36" fill="#1C150C" transform="rotate(-11 230 240)"/>
+  <clipPath id="card0"><rect x="160" y="140" width="236" height="272" rx="30"/></clipPath>
+  <g clip-path="url(#card0)"><rect x="160" y="140" width="236" height="272" fill="#FFF3DC"/><g fill="#FFD58F"><rect x="160" y="140" width="34" height="34"/><rect x="228" y="140" width="34" height="34"/><rect x="296" y="140" width="34" height="34"/><rect x="364" y="140" width="34" height="34"/><rect x="194" y="174" width="34" height="34"/><rect x="262" y="174" width="34" height="34"/><rect x="330" y="174" width="34" height="34"/><rect x="160" y="208" width="34" height="34"/><rect x="228" y="208" width="34" height="34"/><rect x="296" y="208" width="34" height="34"/><rect x="364" y="208" width="34" height="34"/><rect x="194" y="242" width="34" height="34"/><rect x="262" y="242" width="34" height="34"/><rect x="330" y="242" width="34" height="34"/><rect x="160" y="276" width="34" height="34"/><rect x="228" y="276" width="34" height="34"/><rect x="296" y="276" width="34" height="34"/><rect x="364" y="276" width="34" height="34"/><rect x="194" y="310" width="34" height="34"/><rect x="262" y="310" width="34" height="34"/><rect x="330" y="310" width="34" height="34"/><rect x="160" y="344" width="34" height="34"/><rect x="228" y="344" width="34" height="34"/><rect x="296" y="344" width="34" height="34"/><rect x="364" y="344" width="34" height="34"/><rect x="194" y="378" width="34" height="34"/><rect x="262" y="378" width="34" height="34"/><rect x="330" y="378" width="34" height="34"/><rect x="160" y="412" width="34" height="34"/><rect x="228" y="412" width="34" height="34"/><rect x="296" y="412" width="34" height="34"/><rect x="364" y="412" width="34" height="34"/></g></g>
+  <rect x="160" y="140" width="236" height="272" rx="30" fill="none" stroke="#1C150C" stroke-width="20"/>
+  <path d="M278 190C291.76 262.24 291.76 262.24 364 276C291.76 289.76 291.76 289.76 278 362C264.24 289.76 264.24 289.76 192 276C264.24 262.24 264.24 262.24 278 190Z" fill="#1C150C"/></svg>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3">이미지를 여기에 끌어다 놓거나</h1>
+        <p style="margin: 0; color: #A2A4AB; font-size: 14px">폴더를 열면 안의 사진을 휠과 화살표로 바로 넘겨볼 수 있어요.</p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+        <button type="button" style="height: 40px; padding: 0 14px 0 16px; border: none; border-radius: 8px; background: #FFB23F; color: #1A1206; font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M3 7.5V6a2 2 0 0 1 2-2h3.6l2 2H17a2 2 0 0 1 2 2v1"/><path d="M3.6 19h14.2a1.5 1.5 0 0 0 1.45-1.1l1.6-6A1.5 1.5 0 0 0 19.4 10H6.2a1.5 1.5 0 0 0-1.45 1.1L3 18.2V7.5"/></svg>폴더 열기<span style="height: 20px; min-width: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 5px; background: rgba(26,18,6,0.14); font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">O</span></button>
+        <button type="button" style="height: 40px; padding: 0 14px 0 16px; border: 1px solid #2E3036; border-radius: 8px; background: #222328; color: #ECECEE; font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 17 4.6-4.6a1.5 1.5 0 0 1 2.1 0L16 17.7"/><path d="m13.5 15.2 1.6-1.6a1.5 1.5 0 0 1 2.1 0l3 3"/></svg>파일 열기<span style="height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 5px; background: #2E3036; color: #C9CACF; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center">Ctrl O</span></button>
+      </div>
+      <div style="width: 100%; border-top: 1px solid #2A2C31; padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 12px; color: #9A9DA4">
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="height: 20px; padding: 0 6px; box-sizing: border-box; border: 1px solid #3A3C43; border-bottom-width: 2px; border-radius: 5px; background: #18191D; color: #C9CACF; font-size: 11px; display: inline-flex; align-items: center">휠</span>이전 / 다음</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="height: 20px; padding: 0 6px; box-sizing: border-box; border: 1px solid #3A3C43; border-bottom-width: 2px; border-radius: 5px; background: #18191D; color: #C9CACF; font-size: 11px; display: inline-flex; align-items: center">← →</span>이전 / 다음</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="height: 20px; padding: 0 6px; box-sizing: border-box; border: 1px solid #3A3C43; border-bottom-width: 2px; border-radius: 5px; background: #18191D; color: #C9CACF; font-size: 11px; display: inline-flex; align-items: center">Ctrl + 휠</span>확대 / 축소</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="height: 20px; padding: 0 6px; box-sizing: border-box; border: 1px solid #3A3C43; border-bottom-width: 2px; border-radius: 5px; background: #18191D; color: #C9CACF; font-size: 11px; display: inline-flex; align-items: center">Delete</span>삭제</span>
+      </div>
+    </section>
+  </main>
+  <dc-import name="StatusBar" empty="{{ true }}" hint-size="100%,28px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

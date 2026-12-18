@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이미지 뷰어 — 최소 창 크기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0F11}
+</style>
+</helmet>
+<div style="width: 800px; height: 600px; display: flex; flex-direction: column; background: #0E0F11; color: #ECECEE; font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; font-size: 14px; line-height: 1.45; overflow: hidden">
+  <dc-import name="TopBar" compact="{{ true }}" zoom="21%" hint-size="100%,44px"></dc-import>
+  <main style="flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
+    <div style="width: 744px; flex: none">
+      <dc-import name="PosterPhoto" lang="en" hint-size="744px,496px"></dc-import>
+    </div>
+  </main>
+  <dc-import name="StatusBar" hint-size="100%,28px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

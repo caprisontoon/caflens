@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>예시 이미지 — 머그컵</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; aspect-ratio: 1 / 1; position: relative; overflow: hidden">
+  <svg viewBox="0 0 1000 1000" width="100%" height="100%" role="img" aria-label="{{alt}}" style="display: block; position: absolute; inset: 0">
+    <defs>
+      <pattern id="chk" width="64" height="64" patternUnits="userSpaceOnUse">
+        <rect width="64" height="64" fill="#1E1F23"></rect>
+        <rect width="32" height="32" fill="#2A2B30"></rect>
+        <rect x="32" y="32" width="32" height="32" fill="#2A2B30"></rect>
+      </pattern>
+    </defs>
+    <rect width="1000" height="1000" fill="url(#chk)" opacity="{{chkOp}}"></rect>
+    <rect width="1000" height="1000" fill="{{solid}}" opacity="{{solidOp}}"></rect>
+    <g opacity="{{sceneOp}}">
+      <rect width="1000" height="1000" fill="#E7D7C3"></rect>
+      <path d="M0 700C220 670 780 670 1000 700V1000H0Z" fill="#D6C0A6"></path>
+      <ellipse cx="500" cy="834" rx="330" ry="40" fill="#9C8168" opacity="0.45"></ellipse>
+      <ellipse cx="690" cy="846" rx="190" ry="24" fill="#9C8168" opacity="0.25"></ellipse>
+    </g>
+    <g transform="translate(500 600) scale(1.32) translate(-500 -600)">
+    <path d="M660 440C790 430 800 650 668 640" fill="none" stroke="#2F6F73" stroke-width="40" stroke-linecap="round"></path>
+    <path d="M660 440C790 430 800 650 668 640" fill="none" stroke="#3C8589" stroke-width="12" stroke-linecap="round" opacity="0.6"></path>
+    <path d="M320 380H680V690a80 80 0 0 1-80 80H400a80 80 0 0 1-80-80Z" fill="#2F6F73"></path>
+    <path d="M320 690a80 80 0 0 0 80 80H600a80 80 0 0 0 80-80V700H320Z" fill="#EFE3D2"></path>
+    <path d="M320 640c40 30 70 6 100 40s60 10 90 30 70-20 100 6 50 4 70-26V700H320Z" fill="#2F6F73"></path>
+    <rect x="356" y="420" width="34" height="230" rx="17" fill="#FFFFFF" opacity="0.16"></rect>
+    <ellipse cx="500" cy="380" rx="180" ry="40" fill="#265D61"></ellipse>
+    <ellipse cx="500" cy="386" rx="158" ry="30" fill="#4A2E1E"></ellipse>
+    <ellipse cx="470" cy="382" rx="60" ry="9" fill="#7A5235" opacity="0.7"></ellipse>
+    </g>
+  </svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bg":{"editor":"enum","options":["scene","checker","white","black"],"default":"scene"},"$preview":{"width":900,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const bg = this.props.bg ?? 'scene';
+    return {
+      alt: bg === 'scene' ? '베이지 배경 위의 청록색 머그컵 (원본)' : '배경을 지운 청록색 머그컵 (누끼)',
+      sceneOp: bg === 'scene' ? 1 : 0,
+      chkOp: bg === 'checker' ? 1 : 0,
+      solid: bg === 'black' ? '#000000' : '#FFFFFF',
+      solidOp: bg === 'white' || bg === 'black' ? 1 : 0
+    };
+  }
+}
+</script>
+</body>
+</html>

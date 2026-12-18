@@ -1,0 +1,296 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-10T08:40:00Z"
+ },
+ "title": "이미지 뷰어 디자인",
+ "launch": {
+  "view": "canvas",
+  "page": "screens"
+ },
+ "pages": [
+  {
+   "id": "screens",
+   "name": "메인 화면"
+  },
+  {
+   "id": "ai",
+   "name": "AI 패널"
+  },
+  {
+   "id": "overlays",
+   "name": "대화상자·알림"
+  },
+  {
+   "id": "icons",
+   "name": "아이콘"
+  },
+  {
+   "id": "system",
+   "name": "토큰·컴포넌트"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "title": "빈 화면",
+   "page": "screens",
+   "expand": "fill"
+  },
+  "Viewing.dc.html": {
+   "x": 2000,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "title": "이미지 보는 중",
+   "page": "screens",
+   "expand": "fill"
+  },
+  "Zoomed.dc.html": {
+   "x": 0,
+   "y": 1300,
+   "w": 1920,
+   "h": 1080,
+   "title": "확대 중 (원본 크기 100%) + 미니맵",
+   "page": "screens",
+   "expand": "fill"
+  },
+  "MinWindow.dc.html": {
+   "x": 2000,
+   "y": 1300,
+   "w": 800,
+   "h": 600,
+   "title": "최소 창 800×600",
+   "page": "screens"
+  },
+  "Translate.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "title": "번역 완료 — 번역본 보는 중",
+   "page": "ai",
+   "expand": "fill"
+  },
+  "TranslateStates.dc.html": {
+   "x": 2000,
+   "y": 0,
+   "w": 1632,
+   "h": 1128,
+   "title": "번역 패널 상태 4종",
+   "page": "ai"
+  },
+  "Nukki.dc.html": {
+   "x": 0,
+   "y": 1350,
+   "w": 1920,
+   "h": 1080,
+   "title": "누끼 완료 — 누끼 보는 중",
+   "page": "ai",
+   "expand": "fill"
+  },
+  "NukkiStates.dc.html": {
+   "x": 2000,
+   "y": 1350,
+   "w": 1632,
+   "h": 1128,
+   "title": "누끼 패널 상태 4종",
+   "page": "ai"
+  },
+  "Delete.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "title": "삭제 확인 창",
+   "page": "overlays",
+   "expand": "fill"
+  },
+  "Help.dc.html": {
+   "x": 2000,
+   "y": 0,
+   "w": 1920,
+   "h": 1080,
+   "title": "단축키 도움말 창",
+   "page": "overlays",
+   "expand": "fill"
+  },
+  "Drop.dc.html": {
+   "x": 0,
+   "y": 1300,
+   "w": 1920,
+   "h": 1080,
+   "title": "끌어 놓기 표시",
+   "page": "overlays",
+   "expand": "fill"
+  },
+  "Notifications.dc.html": {
+   "x": 2000,
+   "y": 1300,
+   "w": 1440,
+   "h": 1240,
+   "title": "알림류 · 오류 · 웹 변형",
+   "page": "overlays"
+  },
+  "AppIcon.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "앱 아이콘",
+   "page": "icons"
+  },
+  "FileIcon.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "이미지 파일 아이콘 (탐색기)",
+   "page": "icons"
+  },
+  "IconSet.dc.html": {
+   "x": 0,
+   "y": 1120,
+   "w": 1440,
+   "h": 720,
+   "title": "버튼 아이콘 세트 24px",
+   "page": "icons"
+  },
+  "Installer.dc.html": {
+   "x": 1520,
+   "y": 1120,
+   "w": 1000,
+   "h": 640,
+   "title": "설치 프로그램 이미지",
+   "page": "icons"
+  },
+  "Tokens.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1520,
+   "title": "디자인 토큰",
+   "page": "system"
+  },
+  "TopBar.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1920,
+   "h": 44,
+   "title": "컴포넌트 · 상단 막대",
+   "page": "system"
+  },
+  "StatusBar.dc.html": {
+   "x": 1520,
+   "y": 164,
+   "w": 1920,
+   "h": 28,
+   "title": "컴포넌트 · 상태 막대",
+   "page": "system"
+  },
+  "TranslatePanel.dc.html": {
+   "x": 1520,
+   "y": 312,
+   "w": 340,
+   "h": 1008,
+   "title": "컴포넌트 · 번역 패널",
+   "page": "system"
+  },
+  "NukkiPanel.dc.html": {
+   "x": 1940,
+   "y": 312,
+   "w": 340,
+   "h": 1008,
+   "title": "컴포넌트 · 누끼 패널",
+   "page": "system"
+  },
+  "ProductPhoto.dc.html": {
+   "x": 3640,
+   "y": 312,
+   "w": 900,
+   "h": 900,
+   "title": "예시 이미지 · 머그컵",
+   "page": "system"
+  },
+  "PosterPhoto.dc.html": {
+   "x": 2360,
+   "y": 312,
+   "w": 1200,
+   "h": 800,
+   "title": "예시 이미지 · 야시장 포스터",
+   "page": "system"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Viewing.dc.html",
+  "Zoomed.dc.html",
+  "MinWindow.dc.html",
+  "Translate.dc.html",
+  "TranslateStates.dc.html",
+  "Nukki.dc.html",
+  "NukkiStates.dc.html",
+  "Delete.dc.html",
+  "Help.dc.html",
+  "Drop.dc.html",
+  "Notifications.dc.html",
+  "AppIcon.dc.html",
+  "FileIcon.dc.html",
+  "IconSet.dc.html",
+  "Installer.dc.html",
+  "Tokens.dc.html",
+  "TopBar.dc.html",
+  "StatusBar.dc.html",
+  "TranslatePanel.dc.html",
+  "NukkiPanel.dc.html",
+  "PosterPhoto.dc.html",
+  "ProductPhoto.dc.html"
+ ],
+ "notes": {
+  "t-screens": {
+   "x": 0,
+   "y": -300,
+   "text": "메인 화면 — Darkroom 테마",
+   "kind": "title1",
+   "maxW": 3920,
+   "page": "screens"
+  },
+  "t-ai": {
+   "x": 0,
+   "y": -300,
+   "text": "AI 패널 — 번역 · 누끼",
+   "kind": "title1",
+   "maxW": 3632,
+   "page": "ai"
+  },
+  "t-overlays": {
+   "x": 0,
+   "y": -300,
+   "text": "대화상자 · 알림",
+   "kind": "title1",
+   "maxW": 3440,
+   "page": "overlays"
+  },
+  "t-icons": {
+   "x": 0,
+   "y": -300,
+   "text": "아이콘",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "icons"
+  },
+  "t-system": {
+   "x": 0,
+   "y": -300,
+   "text": "토큰 · 컴포넌트",
+   "kind": "title1",
+   "maxW": 4540,
+   "page": "system"
+  }
+ },
+ "designSystems": []
+}

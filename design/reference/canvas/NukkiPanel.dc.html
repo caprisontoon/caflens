@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>누끼 따기 패널</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<aside aria-label="누끼 따기" style="width: 340px; height: {{h}}px; box-sizing: border-box; display: flex; flex-direction: column; background: #18191D; border-left: 1px solid #2A2C31; color: #ECECEE; font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+  <header style="height: 52px; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 20px; border-bottom: 1px solid #2A2C31">
+    <span style="color: #FFB23F; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4 20 16M8.6 15.6 20 8"/></svg></span>
+    <h2 style="margin: 0; font-size: 15px; font-weight: 600; flex: 1">누끼 따기</h2>
+    <button type="button" aria-label="패널 닫기" style="width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #A2A4AB; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button>
+  </header>
+
+  <div style="flex: 1; min-height: 0; overflow: auto; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span id="nk-quality" style="font-size: 12px; font-weight: 600; color: #A2A4AB">품질</span>
+      <div role="radiogroup" aria-labelledby="nk-quality" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 3px; border: 1px solid #2E3036; border-radius: 9px; background: #141518">
+        <button type="button" role="radio" aria-checked="{{fastChecked}}" style="height: 46px; border: none; border-radius: 6px; background: {{fastBg}}; color: {{fastFg}}; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0"><span style="font-size: 13px; font-weight: 600">빠르게</span><span style="font-size: 11px; color: #9A9DA4">가벼운 모델</span></button>
+        <button type="button" role="radio" aria-checked="{{preciseChecked}}" style="height: 46px; border: none; border-radius: 6px; background: {{preciseBg}}; color: {{preciseFg}}; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0"><span style="font-size: 13px; font-weight: 600">정밀하게</span><span style="font-size: 11px; color: #9A9DA4">큰 모델 · 머리카락까지</span></button>
+      </div>
+    </div>
+
+    <button type="button" disabled="{{busy}}" style="height: 44px; width: 100%; border: none; border-radius: 8px; background: {{btnBg}}; color: {{btnFg}}; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4 20 16M8.6 15.6 20 8"/></svg>{{btnText}}</button>
+
+    <sc-if value="{{isDownload}}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 14px; border-radius: 8px; background: #1E1F24; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 13px"><span>AI 모델 내려받는 중…</span><span style="font-variant-numeric: tabular-nums; font-weight: 600; color: #FFB23F">45%</span></div>
+        <div role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="height: 6px; border-radius: 3px; background: #2E3036; overflow: hidden"><div style="width: 45%; height: 100%; background: #FFB23F; border-radius: 3px"></div></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #8C8F96"><span>처음 한 번만 내려받아요</span><button type="button" style="height: 28px; padding: 0 8px; border: none; border-radius: 6px; background: transparent; color: #C9CACF; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer">취소</button></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isRunning}}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 14px; border-radius: 8px; background: #1E1F24; display: flex; gap: 12px; align-items: center">
+        <span aria-hidden="true" style="width: 22px; height: 22px; flex: none; box-sizing: border-box; border-radius: 11px; border: 2.5px solid #3A3C43; border-top-color: #FFB23F; display: block"></span>
+        <span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px">배경을 지우는 중…<span style="font-size: 12px; color: #8C8F96">큰 이미지는 조금 더 걸려요</span></span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; gap: 10px; align-items: center; font-size: 13px"><span style="color: #5BD68A; display: flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.25 2.5 2.5 4.5-5"/></svg></span>배경을 지웠어요.</div>
+        <div role="radiogroup" aria-label="보기 전환" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 3px; border: 1px solid #2E3036; border-radius: 9px; background: #141518">
+          <button type="button" role="radio" aria-checked="false" style="height: 34px; border: none; border-radius: 6px; background: transparent; color: #A2A4AB; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">원본 보기</button>
+          <button type="button" role="radio" aria-checked="true" style="height: 34px; border: none; border-radius: 6px; background: #FFB23F; color: #1A1206; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">누끼 보기</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span id="nk-bg" style="font-size: 12px; font-weight: 600; color: #A2A4AB">배경 미리보기 <span style="font-weight: 400; color: #8C8F96">· 저장할 때 적용돼요</span></span>
+          <div role="radiogroup" aria-labelledby="nk-bg" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+            <button type="button" role="radio" aria-checked="true" style="border: none; background: transparent; padding: 0; font: inherit; color: #ECECEE; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer"><span style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 10px; border: 2px solid #FFB23F; box-shadow: inset 0 0 0 2px #18191D; background: repeating-conic-gradient(#3A3B40 0% 25%, #24252A 0% 50%) 0 0 / 16px 16px; display: block"></span><span style="font-size: 12px">투명</span></button>
+            <button type="button" role="radio" aria-checked="false" style="border: none; background: transparent; padding: 0; font: inherit; color: #A2A4AB; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer"><span style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 10px; border: 1px solid #3A3C43; background: #FFFFFF; display: block"></span><span style="font-size: 12px">흰색</span></button>
+            <button type="button" role="radio" aria-checked="false" style="border: none; background: transparent; padding: 0; font: inherit; color: #A2A4AB; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer"><span style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 10px; border: 1px solid #3A3C43; background: #000000; display: block"></span><span style="font-size: 12px">검정</span></button>
+            <button type="button" role="radio" aria-checked="false" style="border: none; background: transparent; padding: 0; font: inherit; color: #A2A4AB; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer"><span style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 10px; border: 1px dashed #4A4C53; background: #141518; color: #C9CACF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="m13.5 6.5 4 4"/><path d="M15.5 8.5 7 17l-3 .9.9-3L13.4 6.5l2-2a1.6 1.6 0 0 1 2.3 0l1.8 1.8a1.6 1.6 0 0 1 0 2.3l-2 2"/></svg></span><span style="font-size: 12px">색 고르기</span></button>
+          </div>
+        </div>
+        <div style="border: 1px solid #2A2C31; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="color: #A2A4AB; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 17 4.6-4.6a1.5 1.5 0 0 1 2.1 0L16 17.7"/><path d="m13.5 15.2 1.6-1.6a1.5 1.5 0 0 1 2.1 0l3 3"/></svg></span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">teal_mug_studio_nukki.png</span></div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <button type="button" style="height: 36px; border: 1px solid #2E3036; border-radius: 8px; background: #222328; color: #ECECEE; font: inherit; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M3.5 8V6.5a2 2 0 0 1 2-2h3.3l2 2h7.7a2 2 0 0 1 2 2V17a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17V8Z"/><path d="M12 10v6M9.5 13.5 12 16l2.5-2.5"/></svg>같은 폴더에 저장</button>
+            <button type="button" style="height: 36px; border: 1px solid #2E3036; border-radius: 8px; background: #222328; color: #ECECEE; font: inherit; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>다운로드</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="display: flex; gap: 10px; padding: 12px; border-radius: 8px; background: rgba(255,92,92,0.10); border: 1px solid rgba(255,92,92,0.35); font-size: 13px; line-height: 1.5">
+        <span style="color: #FF7A7A; flex: none; padding-top: 1px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.25M12 16.25v.01"/></svg></span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="color: #FF9A9A; font-weight: 600">AI 모델을 내려받지 못했어요.</span><span style="color: #A2A4AB; font-size: 12px">인터넷 연결을 확인한 뒤 다시 시도해 주세요.</span></span>
+      </div>
+    </sc-if>
+  </div>
+
+  <footer style="flex: none; box-sizing: border-box; padding: 14px 20px; border-top: 1px solid #2A2C31; display: flex; gap: 8px; font-size: 11.5px; line-height: 1.5; color: #8C8F96">
+    <span style="flex: none; padding-top: 1px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M12 3.5 5 6.25v5.25c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.25Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+    <span>이 PC 안에서 처리해요. 이미지는 인터넷으로 전송되지 않습니다. 모델만 처음 한 번 내려받아요.</span>
+  </footer>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["idle","download","running","done","error"],"default":"done"},"quality":{"editor":"enum","options":["fast","precise"],"default":"precise"},"h":{"editor":"int","default":1008,"min":600,"max":1400},"$preview":{"width":340,"height":1008}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const status = this.props.status ?? 'done';
+    const precise = (this.props.quality ?? 'precise') === 'precise';
+    const sel = { bg: '#2E3036', fg: '#ECECEE' };
+    const un = { bg: 'transparent', fg: '#A2A4AB' };
+    const busy = status === 'download' || status === 'running';
+    const btn = busy
+      ? { bg: '#2A2C31', fg: '#8C8F96', text: status === 'download' ? '모델 준비 중…' : '지우는 중…' }
+      : status === 'done'
+        ? { bg: '#2A2C31', fg: '#ECECEE', text: '다시 지우기' }
+        : { bg: '#FFB23F', fg: '#1A1206', text: status === 'error' ? '다시 시도' : '배경 지우기' };
+    return {
+      h: this.props.h ?? 1008,
+      busy: busy,
+      isDownload: status === 'download', isRunning: status === 'running',
+      isDone: status === 'done', isError: status === 'error',
+      fastChecked: precise ? 'false' : 'true', preciseChecked: precise ? 'true' : 'false',
+      fastBg: precise ? un.bg : sel.bg, fastFg: precise ? un.fg : sel.fg,
+      preciseBg: precise ? sel.bg : un.bg, preciseFg: precise ? sel.fg : un.fg,
+      btnBg: btn.bg, btnFg: btn.fg, btnText: btn.text
+    };
+  }
+}
+</script>
+</body>
+</html>

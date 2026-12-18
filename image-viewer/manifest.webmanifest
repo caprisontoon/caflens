@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "이미지 뷰어",
+  "short_name": "이미지 뷰어",
+  "description": "설치 없이 브라우저에서 쓰는 이미지 뷰어 (휠 넘김, Ctrl+휠 확대, 삭제, AI 번역)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E0F11",
+  "theme_color": "#141518",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "image/jpeg": [".jpg", ".jpeg", ".jfif", ".pjpeg", ".pjp"],
+        "image/png": [".png"],
+        "image/apng": [".apng"],
+        "image/gif": [".gif"],
+        "image/webp": [".webp"],
+        "image/avif": [".avif"],
+        "image/bmp": [".bmp"],
+        "image/x-icon": [".ico", ".cur"],
+        "image/svg+xml": [".svg"],
+        "image/tiff": [".tif", ".tiff"],
+        "image/heic": [".heic"],
+        "image/heif": [".heif"]
+      },
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }],
+      "launch_type": "single-client"
+    }
+  ],
+  "launch_handler": { "client_mode": "focus-existing" }
+}

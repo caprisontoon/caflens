@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이미지 뷰어 — 단축키 도움말</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0F11}
+</style>
+</helmet>
+<div style="width: 100%; height: 1080px; position: relative; display: flex; flex-direction: column; background: #0E0F11; color: #ECECEE; font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; font-size: 14px; line-height: 1.45; overflow: hidden">
+  <dc-import name="TopBar" zoom="40%" hint-size="100%,44px"></dc-import>
+  <main style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden">
+    <div style="width: 1440px; flex: none">
+      <dc-import name="PosterPhoto" lang="en" hint-size="1440px,960px"></dc-import>
+    </div>
+  </main>
+  <dc-import name="StatusBar" hint-size="100%,28px"></dc-import>
+
+  <div style="position: absolute; inset: 0; background: rgba(6,7,8,0.66); display: flex; align-items: center; justify-content: center">
+    <section role="dialog" aria-modal="true" aria-labelledby="help-title" style="width: 760px; max-width: calc(100% - 48px); box-sizing: border-box; border-radius: 12px; background: #1C1D22; border: 1px solid #2E3036; box-shadow: 0 24px 64px rgba(0,0,0,0.55); display: flex; flex-direction: column">
+      <header style="display: flex; align-items: center; gap: 10px; padding: 18px 14px 18px 24px; border-bottom: 1px solid #2A2C31">
+        <span style="color: #FFB23F; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.1-2.45 3.55"/><path d="M12 16.75v.01"/></svg></span>
+        <h2 id="help-title" style="margin: 0; font-size: 17px; font-weight: 600; flex: 1">단축키</h2>
+        <button type="button" aria-label="닫기 (Esc)" style="width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #A2A4AB; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button>
+      </header>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 40px; padding: 20px 24px 24px">
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <h3 style="margin: 8px 0 6px; font-size: 12px; font-weight: 600; color: #FFB23F; letter-spacing: 0.02em">{{g.title}}</h3>
+            <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; border-bottom: 1px solid #25262B">
+                <span style="font-size: 13.5px; color: #D4D5D9">{{r.label}}</span>
+                <span style="display: flex; align-items: center; gap: 4px; flex: none">
+                  <sc-for list="{{r.keys}}" as="k" hint-placeholder-count="2">
+                    <span style="height: 24px; min-width: 24px; box-sizing: border-box; padding: 0 7px; border: 1px solid {{k.border}}; border-bottom-width: {{k.bottom}}; border-radius: 6px; background: {{k.bg}}; color: {{k.fg}}; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">{{k.t}}</span>
+                  </sc-for>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const key = (t) => ({ t: t, border: '#3A3C43', bottom: '2px', bg: '#141518', fg: '#ECECEE' });
+    const plus = { t: '+', border: 'transparent', bottom: '1px', bg: 'transparent', fg: '#6E7178' };
+    const or = { t: '/', border: 'transparent', bottom: '1px', bg: 'transparent', fg: '#6E7178' };
+    const mouse = (t) => ({ t: t, border: 'transparent', bottom: '1px', bg: '#2A2C31', fg: '#C9CACF' });
+    return {
+      groups: [
+        { title: '넘겨보기', rows: [
+          { label: '이전 / 다음 이미지', keys: [mouse('휠'), or, key('←'), key('→')] },
+          { label: '첫 / 마지막 이미지', keys: [key('Home'), or, key('End')] }
+        ] },
+        { title: '정리', rows: [
+          { label: '삭제 (확인 창 표시)', keys: [key('Delete')] },
+          { label: '폴더 열기', keys: [key('O')] },
+          { label: '파일 열기', keys: [key('Ctrl'), plus, key('O')] }
+        ] },
+        { title: '확대 · 이동', rows: [
+          { label: '마우스 위치 기준 확대 / 축소', keys: [key('Ctrl'), plus, mouse('휠')] },
+          { label: '확대 / 축소', keys: [key('+'), or, key('−')] },
+          { label: '화면 맞춤 / 원본 크기', keys: [key('0'), or, key('1')] },
+          { label: '맞춤 ↔ 원본 크기', keys: [mouse('더블 클릭')] },
+          { label: '확대한 이미지 이동', keys: [mouse('드래그')] }
+        ] },
+        { title: 'AI · 화면', rows: [
+          { label: '원본 / 번역본 전환', keys: [key('T')] },
+          { label: '누끼 따기 패널', keys: [key('B')] },
+          { label: '전체 화면', keys: [key('F')] },
+          { label: '이 도움말', keys: [key('?')] },
+          { label: '창 · 패널 닫기', keys: [key('Esc')] }
+        ] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

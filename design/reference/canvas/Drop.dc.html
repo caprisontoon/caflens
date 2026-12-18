@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이미지 뷰어 — 끌어 놓기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0F11}
+</style>
+</helmet>
+<div style="width: 100%; height: 1080px; position: relative; display: flex; flex-direction: column; background: #0E0F11; color: #ECECEE; font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; font-size: 14px; line-height: 1.45; overflow: hidden">
+  <dc-import name="TopBar" zoom="40%" hint-size="100%,44px"></dc-import>
+  <main style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden">
+    <div style="width: 1440px; flex: none">
+      <dc-import name="PosterPhoto" lang="en" hint-size="1440px,960px"></dc-import>
+    </div>
+  </main>
+  <dc-import name="StatusBar" hint-size="100%,28px"></dc-import>
+
+  <div style="position: absolute; inset: 0; background: rgba(10,11,13,0.62)"></div>
+  <div style="position: absolute; inset: 12px; border: 2px dashed #FFB23F; border-radius: 16px; background: rgba(255,178,63,0.07); display: flex; align-items: center; justify-content: center">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+      <span style="width: 72px; height: 72px; border-radius: 36px; background: #FFB23F; color: #1A1206; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg></span>
+      <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.01em">여기에 놓으세요</span>
+      <span style="font-size: 14px; color: #C9CACF">이미지 파일이나 폴더를 놓으면 바로 열어요</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

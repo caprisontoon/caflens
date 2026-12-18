@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "image-viewer",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\368394100900\\scratchpad\\serve.ps1", "-Root", "C:\\Users\\user\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\6599fdfb-9790-4e97-beb4-4361a1cbe767\\26b9c82a-46e2-4f6c-a0f2-fb423741b6d1\\scratch-2026-12-10-b1549a", "-Port", "8765"],
+      "port": 8765
+    }
+  ]
+}

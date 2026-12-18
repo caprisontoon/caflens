@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- 16·24px 용 단순한 모양 -->
+  <path d="M3 0.5H10.5L14 4V14.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V1.5a1 1 0 0 1 1-1Z" fill="#FFB23F"/>
+  <path d="M10.5 0.5V3a1 1 0 0 0 1 1H14Z" fill="#D9861A"/>
+  <rect x="3.5" y="5.5" width="6" height="7.5" rx="1" fill="#1C150C" transform="rotate(-11 6.5 9.25)"/>
+  <rect x="5.5" y="5.5" width="6" height="7.5" rx="1" fill="#FFF3DC" stroke="#1C150C"/>
+  <path d="M8.5 7.2L9 9 10.8 9.25 9 9.5 8.5 11.3 8 9.5 6.2 9.25 8 9Z" fill="#1C150C"/>
+</svg>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CafLens</title>
+  <!-- 앱 파일과 AI API 서버만 허용 (API 서버 주소는 scripts/copy-web.js 가 ai/providers.js 에서 채움) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data: __AI_HOSTS__; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="icons/app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- 버튼 아이콘 (design/icons/ui/sprite.svg) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3 7.5V6a2 2 0 0 1 2-2h3.6l2 2H17a2 2 0 0 1 2 2v1"/><path d="M3.6 19h14.2a1.5 1.5 0 0 0 1.450-1.1l1.6-6A1.5 1.5 0 0 0 19.4 10H6.2a1.5 1.5 0 0 0-1.45 1.1L3 18.2V7.5"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 17 4.6-4.6a1.5 1.5 0 0 1 2.1 0L16 17.7"/><path d="m13.5 15.2 1.6-1.6a1.5 1.5 0 0 1 2.1 0l3 3"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol><symbol id="i-fit" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7.5 12h9M7.5 12l2.25-2.25M7.5 12l2.25 2.25M16.5 12l-2.25-2.25M16.5 12l-2.25 2.25"/></symbol><symbol id="i-actual-size" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M8 10l1.5-1v6M14.5 10l1.5-1v6"/><path d="M12 10.5v.01M12 13.5v.01"/></symbol><symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 6h9M8.5 4v2M11 6c-.6 3.6-3 6.4-6.5 8"/><path d="M6.5 9.5c1 1.8 2.6 3.2 4.5 4"/><path d="m12.5 20 3.75-9 3.75 9M13.8 17h4.9"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 4 7l3 3"/><path d="M4 7h11a5 5 0 0 1 5 5"/><path d="m17 20 3-3-3-3"/><path d="M20 17H9a5 5 0 0 1-5-5"/></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4 20 16M8.6 15.6 20 8"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 4h4"/><path d="M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"/><path d="M10.25 11v5M13.75 11v5"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol><symbol id="i-save-folder" viewBox="0 0 24 24"><path d="M3.5 8V6.5a2 2 0 0 1 2-2h3.3l2 2h7.7a2 2 0 0 1 2 2V17a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17V8Z"/><path d="M12 10v6M9.5 13.5 12 16l2.5-2.5"/></symbol><symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-fullscreen-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.1-2.45 3.55"/><path d="M12 16.75v.01"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.25M12 16.25v.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.25M12 7.75v.01"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Z"/><path d="M19 15.5v4M17 17.5h4"/></symbol><symbol id="i-restart" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></symbol><symbol id="i-install" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="12.5" rx="2.5"/><path d="M8 20h8M12 7.5v5.5M9.5 10.5 12 13l2.5-2.5"/></symbol><symbol id="i-eyedropper" viewBox="0 0 24 24"><path d="m13.5 6.5 4 4"/><path d="M15.5 8.5 7 17l-3 .9.9-3L13.4 6.5l2-2a1.6 1.6 0 0 1 2.3 0l1.8 1.8a1.6 1.6 0 0 1 0 2.3l-2 2"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="3.5"/><path d="m10.5 13 8.5-8.5M15.5 8l2.5 2.5M17.5 6l2 2"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.25 2.5 2.5 4.5-5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6.25v5.25c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6.25Z"/><path d="m9 12 2 2 4-4"/></symbol></g></svg>
+
+  <!-- ===== 상단 도구 막대 (데스크톱에서는 제목 표시줄 겸용) ===== -->
+  <!-- 추가 아이콘 (환경설정 · 복사) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.9 4.6 1.7 1.7 0 0 0 9.94 3.04V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 8.9 1.7 1.7 0 0 0 20.96 9.94H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol></svg>
+
+  <!-- ===== 메뉴 막대 (데스크톱에서는 제목 표시줄 겸용) ===== -->
+  <nav id="menubar" role="menubar" aria-label="메뉴">
+    <img class="mb-logo" src="icons/app-icon-small.svg" width="16" height="16" alt="">
+    <button class="mb-item" role="menuitem" aria-haspopup="true" data-menu="file">파일(F)</button>
+    <button class="mb-item" role="menuitem" aria-haspopup="true" data-menu="edit">편집(E)</button>
+    <button class="mb-item" role="menuitem" aria-haspopup="true" data-menu="view">보기(V)</button>
+    <button class="mb-item" role="menuitem" aria-haspopup="true" data-menu="tools">도구(T)</button>
+    <button class="mb-item" role="menuitem" aria-haspopup="true" data-menu="help">도움말(H)</button>
+    <span id="mbTitle">CafLens</span>
+  </nav>
+  <div id="menuPop" class="menu-pop" role="menu" hidden></div>
+
+  <header id="toolbar">
+    <button id="btnOpen" class="tb-btn" title="파일 열기 (Ctrl+O) · 폴더 열기는 파일 메뉴 또는 O 키"><svg class="ic"><use href="#i-folder-open"/></svg><span class="lbl">열기</span></button>
+    <span class="tb-sep"></span>
+    <div id="tbImageGroup" class="tb-group">
+      <button id="btnPrev" class="tb-icon" title="이전 이미지 (← / 휠 위)"><svg class="ic ic20"><use href="#i-chevron-left"/></svg></button>
+      <button id="btnNext" class="tb-icon" title="다음 이미지 (→ / 휠 아래)"><svg class="ic ic20"><use href="#i-chevron-right"/></svg></button>
+      <span class="tb-sep"></span>
+      <button id="btnZoomOut" class="tb-icon" title="축소 (− / Ctrl+휠)"><svg class="ic"><use href="#i-minus"/></svg></button>
+      <span id="zoomLabel" title="원본 대비 배율">—</span>
+      <button id="btnZoomIn" class="tb-icon" title="확대 (+ / Ctrl+휠)"><svg class="ic"><use href="#i-plus"/></svg></button>
+      <button id="btnFit" class="tb-btn" title="화면 맞춤 / 원본 크기 (0 / 1)"><svg class="ic"><use id="btnFitIcon" href="#i-fit"/></svg><span class="lbl">맞춤</span></button>
+      <span class="tb-sep"></span>
+      <button id="btnTranslate" class="tb-btn" aria-pressed="false" title="AI 번역 패널"><svg class="ic"><use href="#i-translate"/></svg><span class="lbl">번역</span></button>
+      <button id="btnView" class="view-chip" hidden title="원본 / 번역본 / 누끼 전환"><svg class="ic ic16"><use href="#i-swap"/></svg><span id="btnViewText">원본</span><span id="btnViewKey" class="chip-key">T</span></button>
+      <button id="btnNukki" class="tb-btn" aria-pressed="false" title="누끼 따기 패널 (B)"><svg class="ic"><use href="#i-scissors"/></svg><span class="lbl">누끼</span></button>
+    </div>
+    <div class="tb-drag"></div>
+    <button id="btnDelete" class="tb-btn danger" title="삭제 (Delete)"><svg class="ic"><use href="#i-trash"/></svg><span class="lbl">삭제</span></button>
+    <button id="btnFull" class="tb-icon" title="전체 화면 (F)"><svg class="ic"><use id="btnFullIcon" href="#i-fullscreen"/></svg></button>
+    <button id="btnHelp" class="tb-icon" title="단축키 도움말 (?)"><svg class="ic"><use href="#i-help"/></svg></button>
+  </header>
+
+  <!-- ===== 상단 배너 ===== -->
+  <div id="banner" hidden>
+    <svg class="ic bn-ic"><use id="bannerIcon" href="#i-info"/></svg>
+    <span id="bannerText"></span>
+    <button id="bannerBtn" class="btn-primary sm"></button>
+    <button id="bannerBtn2" class="btn-sec sm" hidden></button>
+    <button id="bannerClose" class="icon-btn" title="닫기"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+
+  <div id="body">
+    <!-- ===== 이미지 영역 ===== -->
+    <main id="stage">
+      <img id="img" alt="" draggable="false" hidden>
+      <div id="spinner" hidden><div class="spin"></div><div id="spinText"></div></div>
+      <div id="empty">
+        <section class="empty-box">
+          <img src="icons/app-icon.svg" width="72" height="72" alt="">
+          <div class="empty-text">
+            <h1>이미지를 여기에 끌어다 놓거나</h1>
+            <p>사진을 열면 같은 폴더의 사진을 휠과 화살표로 바로 넘겨볼 수 있어요.</p>
+          </div>
+          <div class="empty-actions">
+            <button id="emptyFiles" class="btn-primary lg"><svg class="ic"><use href="#i-image"/></svg>파일 열기<span class="btn-kbd">Ctrl O</span></button>
+          </div>
+          <div class="empty-keys">
+            <span><kbd>휠</kbd>이전 / 다음</span>
+            <span><kbd>← →</kbd>이전 / 다음</span>
+            <span><kbd>Ctrl + 휠</kbd>확대 / 축소</span>
+            <span><kbd>Delete</kbd>삭제</span>
+            <span><kbd>Ctrl + V</kbd>캡처 붙여넣기</span>
+          </div>
+        </section>
+      </div>
+      <div id="error" hidden>
+        <svg class="ic ic32"><use href="#i-alert"/></svg>
+        <div id="errTitle"></div>
+        <div id="errDesc"></div>
+      </div>
+      <button id="edgePrev" class="edge-nav left" title="이전 이미지" tabindex="-1"><svg class="ic ic24"><use href="#i-chevron-left"/></svg></button>
+      <button id="edgeNext" class="edge-nav right" title="다음 이미지" tabindex="-1"><svg class="ic ic24"><use href="#i-chevron-right"/></svg></button>
+      <div id="zoomChip" hidden></div>
+      <div id="minimap" hidden>
+        <div id="mmBox"><canvas id="mmImg"></canvas><div id="mmView"></div></div>
+        <div class="mm-cap">보이는 영역 · <span id="mmZoom">100%</span></div>
+      </div>
+    </main>
+
+    <!-- ===== AI 번역 패널 ===== -->
+    <aside id="trPanel" class="panel" hidden aria-label="AI 이미지 번역">
+      <header class="panel-head">
+        <svg class="ic ic20 accent"><use href="#i-translate"/></svg>
+        <h2>AI 이미지 번역</h2>
+        <button id="trClose" class="icon-btn" title="닫기 (Esc)"><svg class="ic"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="panel-body">
+        <div class="field">
+          <label class="flabel" for="trLang">번역할 언어</label>
+          <div class="select"><select id="trLang"></select><svg class="ic ic16"><use href="#i-chevron-down"/></svg></div>
+        </div>
+        <div class="field">
+          <span class="flabel">이미지 속 글자</span>
+          <div id="trSource" class="seg view" role="radiogroup" aria-label="이미지 속 글자">
+            <button type="button" role="radio" data-v="en">영어 · 그 밖</button>
+            <button type="button" role="radio" data-v="zh">중국어</button>
+          </div>
+        </div>
+        <div class="field" id="trEngineField">
+          <span class="flabel">AI 엔진</span>
+          <div id="trEngineSeg" class="seg engines" role="radiogroup" aria-label="AI 엔진"></div>
+        </div>
+        <p id="trEngineNote" class="hint"></p>
+        <button id="trRun" class="btn-primary block"><svg class="ic"><use href="#i-sparkle"/></svg><span>번역 이미지 생성</span></button>
+
+        <div id="trIdle" class="info-box">이미지 속 글자를 찾아 선택한 언어로 바꾼 <b>새 이미지</b>를 만들어요. 원본 파일은 바뀌지 않아요.</div>
+        <ol id="trSteps" class="steps" hidden>
+          <li data-step="1"><span class="st-ic"></span><span class="st-text"><span class="st-t">이미지 준비</span></span></li>
+          <li data-step="2"><span class="st-ic"></span><span class="st-text"><span class="st-t" id="trStep2Text">Claude가 글자를 찾고 번역하는 중…</span><small>수십 초 걸릴 수 있어요</small></span></li>
+          <li data-step="3"><span class="st-ic"></span><span class="st-text"><span class="st-t" id="trStep3Text">번역한 글자 다시 그리기</span></span></li>
+        </ol>
+        <div id="trError" class="err-box" role="alert" hidden>
+          <svg class="ic"><use href="#i-alert"/></svg>
+          <span><b id="trErrTitle"></b><small id="trErrDesc"></small></span>
+        </div>
+        <div id="trResult" class="result" hidden>
+          <div class="ok-line"><svg class="ic"><use href="#i-check-circle"/></svg><span><span id="trDoneText">완료!</span><small>T 키로 원본 / 번역본을 전환할 수 있어요.</small></span></div>
+          <p id="trNote" class="hint" hidden></p>
+          <div class="seg view" role="radiogroup" aria-label="보기 전환">
+            <button id="trShowOrig" type="button" role="radio">원본 보기</button>
+            <button id="trShowTr" type="button" role="radio">번역본 보기</button>
+          </div>
+          <div class="file-card">
+            <div class="fc-name"><svg class="ic ic16"><use href="#i-image"/></svg><span id="trFileName"></span></div>
+            <div class="fc-btns">
+              <button id="trSaveFolder" class="btn-sec"><svg class="ic ic16"><use href="#i-save-folder"/></svg>같은 폴더에 저장</button>
+              <button id="trDownload" class="btn-sec"><svg class="ic ic16"><use href="#i-download"/></svg>다운로드</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="panel-foot"><svg class="ic ic14"><use href="#i-lock"/></svg><span id="trFootText"></span></footer>
+    </aside>
+
+    <!-- ===== 누끼 따기 패널 ===== -->
+    <aside id="nkPanel" class="panel" hidden aria-label="누끼 따기">
+      <header class="panel-head">
+        <svg class="ic ic20 accent"><use href="#i-scissors"/></svg>
+        <h2>누끼 따기</h2>
+        <button id="nkClose" class="icon-btn" title="닫기 (Esc)"><svg class="ic"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="panel-body">
+        <div class="field" id="nkEngineField">
+          <span class="flabel">AI 엔진</span>
+          <div id="nkEngineSeg" class="seg engines" role="radiogroup" aria-label="AI 엔진"></div>
+        </div>
+        <p id="nkEngineNote" class="hint"></p>
+        <button id="nkRun" class="btn-primary block"><svg class="ic"><use href="#i-scissors"/></svg><span>배경 지우기</span></button>
+
+        <div id="nkRunning" class="box row" hidden>
+          <span class="spin sm"></span>
+          <span class="run-text"><span id="nkRunningText">배경을 지우는 중…</span><small id="nkRunningSub">큰 이미지는 조금 더 걸려요</small></span>
+        </div>
+        <div id="nkError" class="err-box" role="alert" hidden>
+          <svg class="ic"><use href="#i-alert"/></svg>
+          <span><b id="nkErrTitle"></b><small id="nkErrDesc"></small></span>
+        </div>
+        <div id="nkResult" class="result" hidden>
+          <div class="ok-line"><svg class="ic"><use href="#i-check-circle"/></svg><span>배경을 지웠어요.<small>N 키로 원본 / 누끼를 전환할 수 있어요.</small></span></div>
+          <p id="nkNote" class="hint" hidden></p>
+          <div class="seg view" role="radiogroup" aria-label="보기 전환">
+            <button id="nkShowOrig" type="button" role="radio">원본 보기</button>
+            <button id="nkShowNk" type="button" role="radio">누끼 보기</button>
+          </div>
+          <div class="field">
+            <span class="flabel">배경 미리보기 <span class="flabel-sub">· 저장할 때 적용돼요</span></span>
+            <div id="nkBg" class="swatches" role="radiogroup" aria-label="배경">
+              <button type="button" role="radio" class="sw on" data-bg=""><span class="sw-chip clear"></span><span>투명</span></button>
+              <button type="button" role="radio" class="sw" data-bg="#ffffff"><span class="sw-chip" style="background:#fff"></span><span>흰색</span></button>
+              <button type="button" role="radio" class="sw" data-bg="#000000"><span class="sw-chip" style="background:#000"></span><span>검정</span></button>
+              <label class="sw pick" role="radio"><span class="sw-chip pick-chip" id="nkPickChip"><svg class="ic ic20"><use href="#i-eyedropper"/></svg></span><span>색 고르기</span><input id="nkColor" type="color" value="#4c8dff"></label>
+            </div>
+          </div>
+          <div class="file-card">
+            <div class="fc-name"><svg class="ic ic16"><use href="#i-image"/></svg><span id="nkFileName"></span></div>
+            <div class="fc-btns">
+              <button id="nkSaveFolder" class="btn-sec"><svg class="ic ic16"><use href="#i-save-folder"/></svg>같은 폴더에 저장</button>
+              <button id="nkDownload" class="btn-sec"><svg class="ic ic16"><use href="#i-download"/></svg>다운로드</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="panel-foot"><svg class="ic ic14"><use href="#i-lock"/></svg><span id="nkFootText"></span></footer>
+    </aside>
+  </div>
+
+  <!-- ===== 하단 상태 막대 ===== -->
+  <footer id="statusbar">
+    <span id="stPos"></span>
+    <span id="stName"></span>
+    <span id="stBadge" class="badge" hidden></span>
+    <span id="stMeta"></span>
+    <span class="grow"></span>
+    <button id="stUpdate" type="button" title="업데이트 창 열기" hidden><span id="stUpdText"></span><span class="mini-bar"><span id="stUpdBar"></span></span><span id="stUpdPct"></span></button>
+    <span id="stDir"></span>
+  </footer>
+
+  <!-- ===== 삭제 확인 ===== -->
+  <div id="modal" class="modal" hidden>
+    <div class="dialog dlg-delete" role="alertdialog" aria-modal="true" aria-labelledby="mTitle">
+      <div class="dlg-head"><span class="danger-dot"><svg class="ic"><use href="#i-trash"/></svg></span><h2 id="mTitle">파일 삭제</h2></div>
+      <p id="mMsg" class="dlg-msg"></p>
+      <div id="mDetail"><div class="warn-text">휴지통으로 이동합니다. 휴지통에서 되돌릴 수 있어요.</div></div>
+      <div class="dlg-actions">
+        <button id="mCancel" class="btn-sec">취소<span class="btn-kbd">Esc</span></button>
+        <button id="mOk" class="btn-danger"><span id="mOkText">삭제</span><span class="btn-kbd">Enter</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 단축키 도움말 ===== -->
+  <div id="help" class="modal" hidden>
+    <section class="dialog dlg-help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <header class="dlg-help-head">
+        <svg class="ic ic20 accent"><use href="#i-help"/></svg>
+        <h2 id="helpTitle">단축키</h2>
+        <button id="helpClose" class="icon-btn" title="닫기 (Esc)"><svg class="ic"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="help-grid">
+        <div class="help-group">
+          <h3>넘겨보기</h3>
+          <div class="hrow"><span>이전 / 다음 이미지</span><span class="keys"><i class="m">휠</i><i class="o">/</i><kbd>←</kbd><kbd>→</kbd></span></div>
+          <div class="hrow"><span>첫 / 마지막 이미지</span><span class="keys"><kbd>Home</kbd><i class="o">/</i><kbd>End</kbd></span></div>
+        </div>
+        <div class="help-group">
+          <h3>정리</h3>
+          <div class="hrow"><span>삭제 (확인 창 표시)</span><span class="keys"><kbd>Delete</kbd></span></div>
+          <div class="hrow"><span>폴더 열기</span><span class="keys"><kbd>O</kbd></span></div>
+          <div class="hrow"><span>파일 열기</span><span class="keys"><kbd>Ctrl</kbd><i class="o">+</i><kbd>O</kbd></span></div>
+          <div class="hrow"><span>이미지 복사</span><span class="keys"><kbd>Ctrl</kbd><i class="o">+</i><kbd>C</kbd></span></div>
+          <div class="hrow"><span>캡처·복사한 이미지 붙여넣기</span><span class="keys"><kbd>Ctrl</kbd><i class="o">+</i><kbd>V</kbd></span></div>
+          <div class="hrow"><span>붙여넣은 이미지·번역본·누끼 저장</span><span class="keys"><kbd>Ctrl</kbd><i class="o">+</i><kbd>S</kbd></span></div>
+        </div>
+        <div class="help-group">
+          <h3>확대 · 이동</h3>
+          <div class="hrow"><span>마우스 위치 기준 확대 / 축소</span><span class="keys"><kbd>Ctrl</kbd><i class="o">+</i><i class="m">휠</i></span></div>
+          <div class="hrow"><span>확대 / 축소</span><span class="keys"><kbd>+</kbd><i class="o">/</i><kbd>−</kbd></span></div>
+          <div class="hrow"><span>화면 맞춤 / 원본 크기</span><span class="keys"><kbd>0</kbd><i class="o">/</i><kbd>1</kbd></span></div>
+          <div class="hrow"><span>100%로 보기 (다시 누르면 화면 맞춤)</span><span class="keys"><kbd>/</kbd></span></div>
+          <div class="hrow"><span>맞춤 ↔ 원본 크기</span><span class="keys"><i class="m">더블 클릭</i></span></div>
+          <div class="hrow"><span>확대한 이미지 이동</span><span class="keys"><i class="m">드래그</i></span></div>
+        </div>
+        <div class="help-group">
+          <h3>AI · 화면</h3>
+          <div class="hrow"><span>원본 / 번역본 전환</span><span class="keys"><kbd>T</kbd></span></div>
+          <div class="hrow"><span>누끼 따기 패널</span><span class="keys"><kbd>B</kbd></span></div>
+          <div class="hrow"><span>원본 / 누끼 전환</span><span class="keys"><kbd>N</kbd></span></div>
+          <div class="hrow"><span>전체 화면</span><span class="keys"><kbd>F</kbd></span></div>
+          <div class="hrow"><span>환경설정</span><span class="keys"><kbd>Ctrl</kbd><i class="o">+</i><kbd>,</kbd></span></div>
+          <div class="hrow"><span>메뉴 열기 (파일·편집·보기·도구·도움말)</span><span class="keys"><kbd>Alt</kbd><i class="o">+</i><kbd>F</kbd><kbd>E</kbd><kbd>V</kbd><kbd>T</kbd><kbd>H</kbd></span></div>
+          <div class="hrow"><span>이 도움말</span><span class="keys"><kbd>?</kbd></span></div>
+          <div class="hrow"><span>창 · 패널 닫기</span><span class="keys"><kbd>Esc</kbd></span></div>
+        </div>
+      </div>
+      <div id="appVersion" class="help-ver"></div>
+    </section>
+  </div>
+
+  <!-- ===== 토스트 · 끌어 놓기 ===== -->
+  <!-- ===== 환경설정 ===== -->
+  <div id="prefs" class="modal" hidden>
+    <section class="dialog dlg-prefs" role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
+      <header class="dlg-help-head">
+        <svg class="ic ic20 accent"><use href="#i-settings"/></svg>
+        <h2 id="prefsTitle">환경설정</h2>
+        <button id="prefsClose" class="icon-btn" title="닫기 (Esc)"><svg class="ic"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="prefs-body">
+        <nav class="prefs-nav" role="tablist">
+          <button role="tab" data-tab="general" aria-selected="true">일반</button>
+          <button role="tab" data-tab="view">보기</button>
+          <button role="tab" data-tab="assoc">파일 연결</button>
+          <button role="tab" data-tab="ai">AI 연결</button>
+          <button role="tab" data-tab="update" class="desk-only">업데이트</button>
+        </nav>
+        <div class="prefs-pages">
+          <!-- 일반 -->
+          <div class="prefs-page" data-page="general">
+            <div class="pref">
+              <div class="pref-label">마우스 휠<small>Ctrl 키를 누른 채 굴리면 반대 동작을 해요.</small></div>
+              <div class="seg seg-sm" id="prefWheel" role="radiogroup">
+                <button type="button" role="radio" data-v="navigate">이전 / 다음</button>
+                <button type="button" role="radio" data-v="zoom">확대 / 축소</button>
+              </div>
+            </div>
+            <div class="pref">
+              <div class="pref-label">끝에서 처음으로 돌아가기<small>마지막 이미지에서 다음으로 넘기면 첫 이미지로 가요.</small></div>
+              <label class="switch"><input type="checkbox" id="prefLoop"><span></span></label>
+            </div>
+            <div class="pref">
+              <div class="pref-label">정렬 기준</div>
+              <div class="pref-ctrl">
+                <div class="select sm"><select id="prefSort"><option value="name">이름</option><option value="mtime">수정한 날짜</option><option value="size">파일 크기</option></select><svg class="ic ic16"><use href="#i-chevron-down"/></svg></div>
+                <div class="seg seg-sm" id="prefOrder" role="radiogroup">
+                  <button type="button" role="radio" data-v="asc">오름차순</button>
+                  <button type="button" role="radio" data-v="desc">내림차순</button>
+                </div>
+              </div>
+            </div>
+            <div class="pref desk-only">
+              <div class="pref-label">삭제하기 전에 확인 창 보이기<small>끄면 Delete 키로 바로 휴지통에 보내요.</small></div>
+              <label class="switch"><input type="checkbox" id="prefConfirmDelete"><span></span></label>
+            </div>
+          </div>
+          <!-- 파일 연결 -->
+          <div class="prefs-page" data-page="assoc" hidden>
+            <h3 class="pref-group">CafLens로 열 이미지 형식</h3>
+            <p class="hint pref-note">고른 형식은 탐색기에서 더블 클릭하면 CafLens로 열려요. 끈 형식은 CafLens 연결을 지워요.</p>
+            <div class="assoc-grid" data-assoc></div>
+            <p class="hint assoc-status" data-assoc-status></p>
+            <div class="assoc-actions">
+              <button class="btn-sec sm" type="button" data-assoc-all>모두 선택</button>
+              <button class="btn-sec sm" type="button" data-assoc-none>모두 해제</button>
+              <span class="flex1"></span>
+              <button id="prefAssocApply" class="btn-primary sm" type="button">적용</button>
+            </div>
+            <div class="pref">
+              <div class="pref-label">Windows 기본 앱<small>다른 앱이 이미 기본으로 지정된 형식은 Windows 설정에서 한 번 더 골라야 해요.</small></div>
+              <button id="prefDefaultApps" class="btn-sec sm">기본 앱 설정 열기</button>
+            </div>
+          </div>
+          <!-- 보기 -->
+          <div class="prefs-page" data-page="view" hidden>
+            <div class="pref">
+              <div class="pref-label">작은 이미지도 화면에 맞게 키우기<small>끄면 화면보다 작은 이미지는 원본 크기(100%)로 보여요.</small></div>
+              <label class="switch"><input type="checkbox" id="prefUpscale"><span></span></label>
+            </div>
+            <div class="pref">
+              <div class="pref-label">투명한 부분 배경</div>
+              <div class="seg seg-sm four" id="prefBg" role="radiogroup">
+                <button type="button" role="radio" data-v="checker">체크무늬</button>
+                <button type="button" role="radio" data-v="dark">어둡게</button>
+                <button type="button" role="radio" data-v="black">검정</button>
+                <button type="button" role="radio" data-v="white">흰색</button>
+              </div>
+            </div>
+            <div class="pref">
+              <div class="pref-label">가장자리 이전 / 다음 버튼<small>마우스를 움직이면 이미지 양옆에 나타나요.</small></div>
+              <label class="switch"><input type="checkbox" id="prefEdge"><span></span></label>
+            </div>
+            <div class="pref">
+              <div class="pref-label">미니맵<small>확대했을 때 오른쪽 아래에 보이는 영역을 표시해요.</small></div>
+              <label class="switch"><input type="checkbox" id="prefMinimap"><span></span></label>
+            </div>
+          </div>
+          <!-- AI 연결 (카드와 엔진은 ai/providers.js 목록에서 만들어짐) -->
+          <div class="prefs-page" data-page="ai" hidden>
+            <h3 class="pref-group">번역에 쓸 API</h3>
+            <p class="hint pref-note">이미지 속 글자에 따라 다른 API를 쓸 수 있어요. 번역 패널의 "이미지 속 글자"에서 고른 쪽으로 번역해요.</p>
+            <div class="pref">
+              <div class="pref-label">영어용<small>일본어 등 그 밖의 글자에도 써요.</small></div>
+              <div class="select sm"><select id="prefApiEn" aria-label="영어용 API"></select><svg class="ic ic16"><use href="#i-chevron-down"/></svg></div>
+            </div>
+            <div class="pref">
+              <div class="pref-label">중국어용</div>
+              <div class="select sm"><select id="prefApiZh" aria-label="중국어용 API"></select><svg class="ic ic16"><use href="#i-chevron-down"/></svg></div>
+            </div>
+            <h3 class="pref-group">API 등록</h3>
+            <p class="hint pref-note">키를 한 번 등록하면 그 API가 할 수 있는 기능(번역·누끼)에 모두 쓰여요. 실행할 때 이미지가 그 회사로 전송되고, 요금은 내 키로 청구돼요.</p>
+            <div id="apiCards" class="api-cards"></div>
+            <button id="apiAdd" type="button" class="btn-sec sm api-add"><svg class="ic ic16"><use href="#i-plus"/></svg>API 추가</button>
+            <h3 class="pref-group">설정</h3>
+            <div class="pref">
+              <div class="pref-label">API 키 저장<small id="prefSaveKeyNote"></small></div>
+              <div class="pref-ctrl">
+                <button id="prefClearKeys" class="btn-sec sm">저장된 키 지우기</button>
+                <label class="switch"><input type="checkbox" id="prefSaveKey"><span></span></label>
+              </div>
+            </div>
+            <div class="pref">
+              <div class="pref-label">기본 번역 언어</div>
+              <div class="select sm"><select id="prefTrLang"></select><svg class="ic ic16"><use href="#i-chevron-down"/></svg></div>
+            </div>
+          </div>
+          <!-- 업데이트 -->
+          <div class="prefs-page" data-page="update" hidden>
+            <div class="pref">
+              <div class="pref-label">현재 버전<small id="prefVersion"></small></div>
+              <button id="prefCheckUpdate" class="btn-sec sm"><svg class="ic ic16"><use href="#i-restart"/></svg>지금 확인</button>
+            </div>
+            <div class="pref">
+              <div class="pref-label">새 버전 자동 확인<small>새 버전이 나오면 알려 줘요. 업데이트를 누르기 전에는 내려받지 않아요.</small></div>
+              <label class="switch"><input type="checkbox" id="prefAutoUpdate"><span></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="dlg-foot"><span class="hint">바꾼 설정은 바로 적용돼요.</span><button id="prefsDone" class="btn-primary sm">완료</button></footer>
+    </section>
+  </div>
+
+  <!-- ===== 이미지 편집 (크기 · 용량 · 형식) ===== -->
+  <div id="editDlg" class="modal" hidden>
+    <section class="dialog dlg-edit" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <header class="dlg-help-head">
+        <svg class="ic ic20 accent"><use href="#i-image"/></svg>
+        <h2 id="editTitle">이미지 편집</h2>
+        <button id="editClose" class="icon-btn" title="닫기 (Esc)"><svg class="ic"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="edit-body">
+        <div class="edit-sec" data-sec="size">
+          <h3 class="pref-group">크기</h3>
+          <div class="edit-row">
+            <label class="num"><span>너비</span><input id="edW" class="input" type="number" min="1" step="1" inputmode="numeric"></label>
+            <button id="edLock" class="icon-btn lock on" type="button" title="비율 유지" aria-pressed="true"><svg class="ic ic16"><use href="#i-lock"/></svg></button>
+            <label class="num"><span>높이</span><input id="edH" class="input" type="number" min="1" step="1" inputmode="numeric"></label>
+            <span class="unit">px</span>
+          </div>
+          <div class="edit-row chips" id="edPct">
+            <button type="button" class="chip" data-p="25">25%</button>
+            <button type="button" class="chip" data-p="50">50%</button>
+            <button type="button" class="chip" data-p="75">75%</button>
+            <button type="button" class="chip" data-p="100">원래 크기</button>
+          </div>
+        </div>
+        <div class="edit-sec" data-sec="format">
+          <h3 class="pref-group">형식 (확장자)</h3>
+          <div class="seg seg-sm" id="edFmt" role="radiogroup">
+            <button type="button" role="radio" data-v="jpg">JPG</button>
+            <button type="button" role="radio" data-v="png">PNG</button>
+            <button type="button" role="radio" data-v="webp">WebP</button>
+            <button type="button" role="radio" data-v="bmp">BMP</button>
+          </div>
+          <p id="edFmtNote" class="hint"></p>
+        </div>
+        <div class="edit-sec" data-sec="quality">
+          <h3 class="pref-group">용량</h3>
+          <div class="edit-row">
+            <span class="lbl">화질</span>
+            <input id="edQ" type="range" min="10" max="100" step="1" value="85">
+            <b id="edQVal" class="qval">85</b>
+          </div>
+          <div class="edit-row">
+            <span class="lbl">목표 용량</span>
+            <input id="edTarget" class="input sm" type="number" min="1" step="1" placeholder="예: 500">
+            <span class="unit">KB 이하</span>
+            <button id="edFit" class="btn-sec sm" type="button">화질 맞추기</button>
+          </div>
+          <p id="edQNote" class="hint"></p>
+        </div>
+        <div class="edit-result">
+          <div><span class="hint">원본</span><b id="edFrom"></b></div>
+          <svg class="ic ic16"><use href="#i-chevron-right"/></svg>
+          <div><span class="hint">결과</span><b id="edTo">계산 중…</b></div>
+        </div>
+      </div>
+      <footer class="dlg-foot">
+        <span class="hint">원본은 그대로 두고 새 파일로 저장해요.</span>
+        <div class="dlg-actions">
+          <button id="edDownload" class="btn-sec sm" type="button">다른 곳에 저장…</button>
+          <button id="edSave" class="btn-primary sm" type="button">같은 폴더에 저장</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ===== 이 앱으로 열 이미지 형식 (처음 실행 · 환경설정) ===== -->
+  <div id="assocDlg" class="modal" hidden>
+    <section class="dialog dlg-assoc" role="dialog" aria-modal="true" aria-labelledby="assocTitle">
+      <header class="dlg-help-head">
+        <svg class="ic ic20 accent"><use href="#i-image"/></svg>
+        <h2 id="assocTitle">CafLens로 열 이미지 형식</h2>
+      </header>
+      <div class="assoc-body">
+        <p class="hint">고른 형식은 탐색기에서 더블 클릭하면 CafLens로 열려요. 나중에 환경설정 &gt; 파일 연결에서 바꿀 수 있어요.</p>
+        <div class="assoc-grid" data-assoc></div>
+        <p class="hint assoc-status" data-assoc-status></p>
+      </div>
+      <footer class="dlg-foot">
+        <div class="dlg-actions left">
+          <button class="btn-sec sm" type="button" data-assoc-all>모두 선택</button>
+          <button class="btn-sec sm" type="button" data-assoc-none>모두 해제</button>
+        </div>
+        <div class="dlg-actions">
+          <button id="assocLater" class="btn-sec sm" type="button">나중에</button>
+          <button id="assocApply" class="btn-primary sm" type="button">적용</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ===== AI 가 연결되지 않았을 때 안내 (잠긴 버튼·메뉴에 마우스를 올리면) ===== -->
+  <div id="lockTip" class="lock-tip" role="dialog" aria-live="polite" hidden>
+    <div class="lt-head"><svg class="ic ic16"><use href="#i-lock"/></svg><b>API 연결이 필요해요</b></div>
+    <p id="ltText"></p>
+    <div class="lt-btns">
+      <button id="ltApiKey" class="btn-primary sm" type="button"><svg class="ic ic16"><use href="#i-key"/></svg>API 연결하기</button>
+    </div>
+  </div>
+
+  <!-- ===== CafLens 정보 ===== -->
+  <div id="about" class="modal" hidden>
+    <section class="dialog dlg-about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <img src="icons/app-icon.svg" width="64" height="64" alt="">
+      <h2 id="aboutTitle"><img src="icons/caflens-wordmark.svg" height="26" alt="CafLens"></h2>
+      <p id="aboutVersion" class="hint"></p>
+      <p class="about-text">휠로 넘겨보고, Delete로 정리하고, AI로 번역하고 누끼를 따는 이미지 뷰어</p>
+      <p class="hint small">AI 기능은 등록한 API 키로 동작해요</p>
+      <p class="hint small about-brand">Cafein AI Labs · © 2026 Cafein AI Labs</p>
+      <div class="dlg-actions center">
+        <button id="aboutReleases" class="btn-sec sm desk-only">릴리스 페이지</button>
+        <button id="aboutClose" class="btn-primary sm">닫기</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 업데이트 (확인 · 내려받기 · 다시 시작) ===== -->
+  <div id="updDlg" class="modal" hidden>
+    <section class="dialog dlg-upd" role="dialog" aria-modal="true" aria-labelledby="updTitle" aria-describedby="updDesc">
+      <button id="updClose" class="icon-btn" title="닫기 (Esc)"><svg class="ic"><use href="#i-close"/></svg></button>
+      <span class="upd-dot"><svg class="ic ic24"><use id="updIcon" href="#i-download"/></svg></span>
+      <h2 id="updTitle" aria-live="polite"></h2>
+      <p id="updDesc"></p>
+      <div id="updNotes" tabindex="0" aria-label="바뀐 점" hidden></div>
+      <div id="updProg" hidden>
+        <div class="progress" role="progressbar" aria-label="내려받기" aria-valuemin="0" aria-valuemax="100"><div id="updBar"></div></div>
+        <div class="upd-nums"><b id="updPct"></b><span id="updAmount"></span></div>
+      </div>
+      <div class="dlg-actions center">
+        <button id="updSub" class="btn-sec" type="button"></button>
+        <button id="updMain" class="btn-primary" type="button"></button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" role="status"><svg class="ic"><use id="toastIcon" href="#i-info"/></svg><span id="toastText"></span></div>
+  <div id="dropHint" hidden>
+    <div class="drop-frame">
+      <div class="drop-circle"><svg class="ic ic32"><use href="#i-download"/></svg></div>
+      <div class="drop-title">여기에 놓으세요</div>
+      <div class="drop-sub">이미지 파일이나 폴더를 놓으면 바로 열어요</div>
+    </div>
+  </div>
+</body>
+</html>

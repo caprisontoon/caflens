@@ -1,0 +1,19 @@
+/* Cafein AI Labs brand tokens. Brand colours only; the app's own UI tokens stay in its existing stylesheet. */
+:root{
+  --brand-night: #0E0B12;
+  --brand-dusk: #2A2433;
+  --brand-paper: #F7F5F8;
+  --brand-ink: #14101A;
+  --brand-moon: #EFE9F2;
+  --brand-mist: #A69CB0;
+  --brand-slate: #6E6678;
+  --brand-gold: #F59E1B;
+  --brand-gold-deep: #9A5A00;
+  --brand-rec: #FF5A4E;
+  --brand-rec-deep: #C2362C;
+  --brand-lens: #4FB3FF;
+  --brand-lens-deep: #0B6CB0;
+  --product-accent: var(--brand-lens);      /* caflens colour on dark grounds */
+  --product-accent-deep: var(--brand-lens-deep); /* caflens colour as text/button on light grounds (>=5:1) */
+  --brand-font-display: "Outfit", "Segoe UI Variable Display", "Segoe UI", sans-serif; /* only for big brand moments; logo text is already outlined in SVG */
+}

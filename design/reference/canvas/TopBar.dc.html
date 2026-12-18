@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>상단 도구 막대</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="width: 100%; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 2px; padding-left: 12px; background: #141518; border-bottom: 1px solid #232428; color: #D4D5D9; font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; font-size: 13px; line-height: 1; user-select: none; overflow: hidden">
+  <div style="display: flex; align-items: center; padding-right: 8px"><svg width="20" height="20" viewBox="0 0 32 32" role="img" aria-label="App icon" style="display: block; flex: none"><rect x="1" y="1" width="30" height="30" rx="7.5" fill="#FFB23F"/>
+  <rect x="6" y="6" width="15" height="18" rx="2.5" fill="#1C150C" transform="rotate(-11 13.5 15)"/>
+  <rect x="10" y="8.5" width="15" height="17.5" rx="2" fill="#FFF3DC"/>
+  <g fill="#FFD58F"><rect x="10" y="8.5" width="4" height="4"/><rect x="18" y="8.5" width="4" height="4"/><rect x="14" y="12.5" width="4" height="4"/><rect x="22" y="12.5" width="3" height="4"/><rect x="10" y="16.5" width="4" height="4"/><rect x="18" y="16.5" width="4" height="4"/><rect x="14" y="20.5" width="4" height="4"/><rect x="22" y="20.5" width="3" height="4"/></g>
+  <rect x="10" y="8.5" width="15" height="17.5" rx="2" fill="none" stroke="#1C150C" stroke-width="1.75"/>
+  <path d="M17.5 11.65C18.396 16.354 18.396 16.354 23.1 17.25C18.396 18.146 18.396 18.146 17.5 22.85C16.604 18.146 16.604 18.146 11.9 17.25C16.604 16.354 16.604 16.354 17.5 11.65Z" fill="#1C150C"/></svg></div>
+
+  <button type="button" aria-label="폴더 열기 (O)" style="height: 32px; padding: 0 10px 0 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #D4D5D9; font: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M3 7.5V6a2 2 0 0 1 2-2h3.6l2 2H17a2 2 0 0 1 2 2v1"/><path d="M3.6 19h14.2a1.5 1.5 0 0 0 1.45-1.1l1.6-6A1.5 1.5 0 0 0 19.4 10H6.2a1.5 1.5 0 0 0-1.45 1.1L3 18.2V7.5"/></svg><span style="display: {{label}}">폴더</span></button>
+  <button type="button" aria-label="파일 열기 (Ctrl+O)" style="height: 32px; padding: 0 10px 0 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #D4D5D9; font: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 17 4.6-4.6a1.5 1.5 0 0 1 2.1 0L16 17.7"/><path d="m13.5 15.2 1.6-1.6a1.5 1.5 0 0 1 2.1 0l3 3"/></svg><span style="display: {{label}}">파일</span></button>
+
+  <span aria-hidden="true" style="width: 1px; height: 20px; background: #2A2C31; margin: 0 6px; flex: none"></span>
+
+  <div style="display: flex; align-items: center; gap: 2px; opacity: {{dim}}; flex: none">
+    <button type="button" aria-label="이전 이미지" disabled="{{disabled}}" style="width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #D4D5D9; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="m14.5 6-6 6 6 6"/></svg></button>
+    <button type="button" aria-label="다음 이미지" disabled="{{disabled}}" style="width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #D4D5D9; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="m9.5 6 6 6-6 6"/></svg></button>
+
+    <span aria-hidden="true" style="width: 1px; height: 20px; background: #2A2C31; margin: 0 6px"></span>
+
+    <button type="button" aria-label="축소" disabled="{{disabled}}" style="width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #D4D5D9; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M6 12h12"/></svg></button>
+    <span style="min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; color: #ECECEE; font-weight: 500">{{zoom}}</span>
+    <button type="button" aria-label="확대" disabled="{{disabled}}" style="width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #D4D5D9; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M12 6v12M6 12h12"/></svg></button>
+    <button type="button" aria-label="화면 맞춤 / 원본 크기 (0 / 1)" disabled="{{disabled}}" style="height: 32px; padding: 0 10px 0 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #D4D5D9; font: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7.5 12h9M7.5 12l2.25-2.25M7.5 12l2.25 2.25M16.5 12l-2.25-2.25M16.5 12l-2.25 2.25"/></svg><span style="display: {{label}}">맞춤</span></button>
+
+    <span aria-hidden="true" style="width: 1px; height: 20px; background: #2A2C31; margin: 0 6px"></span>
+
+    <button type="button" aria-label="AI 번역 패널" aria-pressed="{{trPressed}}" disabled="{{disabled}}" style="height: 32px; padding: 0 10px 0 8px; border: 1px solid {{tr.bd}}; border-radius: 6px; background: {{tr.bg}}; color: {{tr.fg}}; font: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M4 6h9M8.5 4v2M11 6c-.6 3.6-3 6.4-6.5 8"/><path d="M6.5 9.5c1 1.8 2.6 3.2 4.5 4"/><path d="m12.5 20 3.75-9 3.75 9M13.8 17h4.9"/></svg><span style="display: {{label}}">번역</span></button>
+    <sc-if value="{{showTranslated}}" hint-placeholder-val="{{ false }}">
+      <button type="button" aria-label="원본 / 번역본 전환 (T)" style="height: 28px; margin: 0 2px; padding: 0 6px 0 8px; border: 1px solid rgba(255,178,63,0.45); border-radius: 14px; background: #FFB23F; color: #1A1206; font: inherit; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M7 4 4 7l3 3"/><path d="M4 7h11a5 5 0 0 1 5 5"/><path d="m17 20 3-3-3-3"/><path d="M20 17H9a5 5 0 0 1-5-5"/></svg>번역본 (한국어)<span style="height: 18px; min-width: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: rgba(26,18,6,0.16); font-size: 11px; display: inline-flex; align-items: center; justify-content: center">T</span></button>
+    </sc-if>
+    <sc-if value="{{showOriginal}}" hint-placeholder-val="{{ false }}">
+      <button type="button" aria-label="원본 / 번역본 전환 (T)" style="height: 28px; margin: 0 2px; padding: 0 6px 0 8px; border: 1px solid #3A3C43; border-radius: 14px; background: #222328; color: #ECECEE; font: inherit; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M7 4 4 7l3 3"/><path d="M4 7h11a5 5 0 0 1 5 5"/><path d="m17 20 3-3-3-3"/><path d="M20 17H9a5 5 0 0 1-5-5"/></svg>원본<span style="height: 18px; min-width: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: #2E3036; color: #C9CACF; font-size: 11px; display: inline-flex; align-items: center; justify-content: center">T</span></button>
+    </sc-if>
+    <button type="button" aria-label="누끼 따기 패널 (B)" aria-pressed="{{nkPressed}}" disabled="{{disabled}}" style="height: 32px; padding: 0 10px 0 8px; border: 1px solid {{nk.bd}}; border-radius: 6px; background: {{nk.bg}}; color: {{nk.fg}}; font: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4 20 16M8.6 15.6 20 8"/></svg><span style="display: {{label}}">누끼</span></button>
+  </div>
+
+  <div aria-hidden="true" style="flex: 1; min-width: 12px; align-self: stretch"></div>
+
+  <button type="button" aria-label="삭제 (Delete)" disabled="{{disabled}}" style="height: 32px; padding: 0 10px 0 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #FF7A7A; font: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; opacity: {{dim}}; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M4.5 7h15M10 4h4"/><path d="M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"/><path d="M10.25 11v5M13.75 11v5"/></svg><span style="display: {{label}}">삭제</span></button>
+  <sc-if value="{{web}}" hint-placeholder-val="{{ false }}">
+    <button type="button" aria-label="앱 설치" style="height: 32px; padding: 0 10px 0 8px; border: 1px solid #2E3036; border-radius: 6px; background: #1C1D22; color: #ECECEE; font: inherit; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><rect x="3.5" y="4" width="17" height="12.5" rx="2.5"/><path d="M8 20h8M12 7.5v5.5M9.5 10.5 12 13l2.5-2.5"/></svg><span style="display: {{label}}">앱 설치</span></button>
+  </sc-if>
+  <button type="button" aria-label="전체 화면 (F)" style="width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #D4D5D9; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  <button type="button" aria-label="단축키 도움말 (?)" style="width: 32px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #D4D5D9; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.85.85c0 1.65-2.45 2.1-2.45 3.55"/><path d="M12 16.75v.01"/></svg></button>
+
+  <sc-if value="{{showWinCtl}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; align-self: stretch; margin-left: 8px; flex: none">
+      <button type="button" aria-label="최소화" style="width: 46px; height: 100%; padding: 0; border: none; background: transparent; color: #C9CACF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="M6 12h12"/></svg></button>
+      <button type="button" aria-label="최대화" style="width: 46px; height: 100%; padding: 0; border: none; background: transparent; color: #C9CACF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
+      <button type="button" aria-label="닫기" style="width: 46px; height: 100%; padding: 0; border: none; background: transparent; color: #C9CACF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; flex: none"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button>
+    </div>
+  </sc-if>
+  <sc-if value="{{web}}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" style="width: 8px; flex: none"></div>
+  </sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"hasImage":{"editor":"boolean","default":true},"panel":{"editor":"enum","options":["","translate","nukki"],"default":""},"view":{"editor":"enum","options":["none","original","translated"],"default":"none"},"zoom":{"editor":"text","default":"100%"},"compact":{"editor":"boolean","default":false},"web":{"editor":"boolean","default":false},"$preview":{"width":1920,"height":44}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const has = this.props.hasImage ?? true;
+    const panel = this.props.panel ?? '';
+    const view = this.props.view ?? 'none';
+    const compact = this.props.compact ?? false;
+    const web = this.props.web ?? false;
+    const on = { bg: 'rgba(255,178,63,0.14)', fg: '#FFB23F', bd: 'rgba(255,178,63,0.32)' };
+    const off = { bg: 'transparent', fg: '#D4D5D9', bd: 'transparent' };
+    return {
+      dim: has ? 1 : 0.4,
+      disabled: !has,
+      zoom: has ? (this.props.zoom ?? '100%') : '—',
+      tr: panel === 'translate' ? on : off,
+      nk: panel === 'nukki' ? on : off,
+      trPressed: panel === 'translate' ? 'true' : 'false',
+      nkPressed: panel === 'nukki' ? 'true' : 'false',
+      showTranslated: has && view === 'translated',
+      showOriginal: has && view === 'original',
+      label: compact ? 'none' : 'inline',
+      web: web,
+      showWinCtl: !web
+    };
+  }
+}
+</script>
+</body>
+</html>

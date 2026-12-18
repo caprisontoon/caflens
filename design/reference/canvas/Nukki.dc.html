@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이미지 뷰어 — 누끼 완료</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0E0F11}
+</style>
+</helmet>
+<div style="width: 100%; height: 1080px; display: flex; flex-direction: column; background: #0E0F11; color: #ECECEE; font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; font-size: 14px; line-height: 1.45; overflow: hidden">
+  <dc-import name="TopBar" panel="nukki" zoom="40%" hint-size="100%,44px"></dc-import>
+  <div style="flex: 1; min-height: 0; display: flex">
+    <main style="flex: 1; min-width: 0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden">
+      <div style="width: 960px; max-width: calc(100% - 48px); flex: none">
+        <dc-import name="ProductPhoto" bg="checker" hint-size="100%,960px"></dc-import>
+      </div>
+    </main>
+    <dc-import name="NukkiPanel" status="done" hint-size="340px,1008px"></dc-import>
+  </div>
+  <dc-import name="StatusBar" index="12" total="40" name="teal_mug_studio.jpg" badge="누끼" dims="2400 × 2400" size="1.84 MB" folder="상품 사진" hint-size="100%,28px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

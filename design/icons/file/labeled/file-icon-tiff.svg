@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <path d="M60 14H166L218 66V234a10 10 0 0 1-10 10H60a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10Z" fill="#FBFBFC" stroke="#A9ADB6" stroke-width="4"/>
+  <path d="M166 14V56a10 10 0 0 0 10 10H218Z" fill="#E4E6EA" stroke="#A9ADB6" stroke-width="4" stroke-linejoin="round"/>
+  <text x="72" y="96" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="36" letter-spacing="1" fill="#6B5432">TIFF</text>
+  <g transform="translate(120 120) scale(4.25)">
+  <rect x="1" y="1" width="30" height="30" rx="7.5" fill="#FFB23F"/>
+  <rect x="6" y="6" width="15" height="18" rx="2.5" fill="#1C150C" transform="rotate(-11 13.5 15)"/>
+  <rect x="10" y="8.5" width="15" height="17.5" rx="2" fill="#FFF3DC"/>
+  <g fill="#FFD58F"><rect x="10" y="8.5" width="4" height="4"/><rect x="18" y="8.5" width="4" height="4"/><rect x="14" y="12.5" width="4" height="4"/><rect x="22" y="12.5" width="3" height="4"/><rect x="10" y="16.5" width="4" height="4"/><rect x="18" y="16.5" width="4" height="4"/><rect x="14" y="20.5" width="4" height="4"/><rect x="22" y="20.5" width="3" height="4"/></g>
+  <rect x="10" y="8.5" width="15" height="17.5" rx="2" fill="none" stroke="#1C150C" stroke-width="1.75"/>
+  <path d="M17.5 11.65C18.396 16.354 18.396 16.354 23.1 17.25C18.396 18.146 18.396 18.146 17.5 22.85C16.604 18.146 16.604 18.146 11.9 17.25C16.604 16.354 16.604 16.354 17.5 11.65Z" fill="#1C150C"/>
+</g>
+</svg>
